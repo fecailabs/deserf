@@ -29,6 +29,20 @@
           <argLine>--add-opens java.base/java.net=ALL-UNNAMED</argLine>
         </configuration>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>labs.fecai.deserf.cli.DeserfCli</mainClass>
+            </manifest>
+            <manifestEntries>
+              <Add-Opens>java.base/java.net</Add-Opens>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>

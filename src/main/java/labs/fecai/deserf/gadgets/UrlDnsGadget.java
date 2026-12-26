@@ -68,9 +68,9 @@ public final class UrlDnsGadget implements Gadget {
             Field field = URL.class.getDeclaredField("hashCode");
             field.setAccessible(true);
             field.setInt(url, DEFERRED_HASH);
-        } catch (ReflectiveOperationException denied) {
+        } catch (ReflectiveOperationException | RuntimeException denied) {
             throw new IllegalStateException(
-                    "cannot defer URL hash computation; run with --add-opens java.base/java.net=ALL-UNNAMED",
+                    "cannot defer URL hash computation; run the forged jar via java -jar, or relaunch with --add-opens java.base/java.net=ALL-UNNAMED",
                     denied);
         }
     }
